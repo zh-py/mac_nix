@@ -83,7 +83,8 @@ in
   boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
   hardware.enableRedistributableFirmware = true;
   nixpkgs.config.permittedInsecurePackages = [
-    "broadcom-sta-6.30.223.271-59-6.18.33"
+    "broadcom-sta-6.30.223.271-63-6.18.68"
+    "pnpm-9.15.9"
   ];
 
   # options: https://www.freedesktop.org/software/systemd/man/latest/logind.conf.html
@@ -264,21 +265,16 @@ in
   #services.xserver.windowManager.fvwm3.enable = true;
   #services.xserver.displayManager.sessionCommands = "${pkgs.xorg.xkbcomp}/bin/xkbcomp ${customKeyboardLayout} $DISPLAY";
 
-  services.seatd.enable = true;
-
   services.gnome.gnome-keyring.enable = true;
   programs.sway = {
     enable = false;
     wrapperFeatures.gtk = true;
   };
 
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true; # recommended for most users
-    xwayland.enable = true; # Xwayland can be disabled.
-  };
+  services.seatd.enable = false;
+  services.logind.enable = true;
 
-  programs.waybar.enable = true;
+  programs.waybar.enable = false;
 
   programs.labwc = {
     enable = false;
@@ -336,7 +332,20 @@ in
 
   services.dbus.enable = true;
 
-  services.hypridle.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+    withUWSM = false;
+  };
+  #programs.uwsm = {
+  #enable = true;
+  #waylandCompositors.hyprland = {
+  #prettyName = "Hyprland";
+  #comment = "Hyprland via UWSM";
+  #binPath = "/run/current-system/sw/bin/Hyprland";
+  #};
+  #};
+
   programs.hyprlock.enable = true;
 
   xdg.portal = {
@@ -681,12 +690,12 @@ in
   #environment.DISPLAY = ":0.0"; # NOTE: This is hardcoded for this flake
   #};
   services.xremap = {
-    enable = true;
+    enable = false;
     # NOTE: since this sample configuration does not have any DE, xremap needs to be started manually by systemctl --user start xremap
     serviceMode = "user";
     userName = "py";
     withX11 = true;
-    withHypr = false;
+    withHypr = true;
     #yamlConfig = ''
     #keymap:
     #- name: Google
@@ -1058,7 +1067,6 @@ in
       enable = true;
       support32Bit = false;
     };
-    jack.enable = true;
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
     #media-session.enable = true;
@@ -1125,8 +1133,8 @@ in
       sansSerif = [
         "Noto Sans"
         "Ubuntu"
-        "Cantarell"
         "DejaVu Sans"
+        #"Cantarell"
         "Roboto"
         "Inter"
       ];
@@ -1171,7 +1179,6 @@ in
 
     vista-fonts
     ubuntu-classic
-    cantarell-fonts
     liberation_ttf
 
     #google-fonts
@@ -1238,6 +1245,8 @@ in
     extraGroups = [
       "input"
       "evdev"
+      "video"
+      "seat"
       "uinput"
       "networkmanager"
       "wheel"
@@ -1292,6 +1301,7 @@ in
     #libcamera
     pulseaudioFull
     #jack_capture
+    go-mtpfs
 
     thermald
     powertop
@@ -1342,7 +1352,6 @@ in
     #xorg.libXrender
     #xorg.libXi
     #libsForQt5.qt5.qtwayland
-    libsForQt5.qt5.qtbase
     #kdePackages.qtwayland
     kdePackages.qtbase
     kdePackages.kglobalacceld
@@ -1389,6 +1398,7 @@ in
     vulkan-tools
     linuxKernel.packages.linux_6_12.turbostat
     pciutils
+    busybox
     ddcutil
     inetutils
     libva-utils # VA-API
@@ -1413,7 +1423,6 @@ in
     #shadowsocks-rust
     #hiddify-app
     #metacubexd
-    daed
 
     cifs-utils
     #autofs5

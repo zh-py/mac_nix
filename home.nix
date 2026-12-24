@@ -44,7 +44,7 @@
     [Desktop Entry]
     Name=Neovim (Alacritty)
     Comment=Launch Neovim in Alacritty terminal
-    Exec=bash -c 'alacritty -e nvim %F'
+    Exec=bash -c 'alacritty -e nvim "$@"' -- %U
     Icon=utilities-terminal
     Type=Application
     Categories=Utility;TextEditor;
@@ -76,18 +76,18 @@
     Terminal=false
   '';
 
-  xdg.desktopEntries.mailspring-libsecret = {
-    name = "Mailspring (GNOME libsecret)";
-    genericName = "Email Client";
-    exec = "mailspring --password-store=gnome-libsecret";
-    icon = "mailspring";
-    comment = "Mailspring with GNOME libsecret password store";
-    categories = [
-      "Network"
-      "Email"
-    ];
-    terminal = false;
-  };
+  #xdg.desktopEntries.mailspring-libsecret = {
+  #name = "Mailspring (GNOME libsecret)";
+  #genericName = "Email Client";
+  #exec = "mailspring --password-store=gnome-libsecret";
+  #icon = "mailspring";
+  #comment = "Mailspring with GNOME libsecret password store";
+  #categories = [
+  #"Network"
+  #"Email"
+  #];
+  #terminal = false;
+  #};
 
   #xdg.desktopEntries.mpv-waylandvk = {
   #name = "mpv gpu-context auto";
@@ -199,7 +199,7 @@
     #brave
     #geary
     #thunderbird
-    mailspring
+    #mailspring
     #wechat-uos
     wechat
     baidupcs-go
@@ -215,7 +215,7 @@
     #ocenaudio
     #audacity
     #libreoffice-qt6
-    libreoffice-fresh
+    libreoffice
     speedcrunch
     #photoqt
     qview
@@ -245,7 +245,7 @@
     qalculate-gtk
     playerctl
     bluetooth_battery
-    zotero
+    #zotero
     pstree
     bar
     pv
@@ -260,7 +260,7 @@
     rofi
     raffi # for Fuzzel config
 
-    gemini-cli
+    #gemini-cli
     #claude-code
     #kilocode-cli
     opencode
@@ -358,7 +358,7 @@
     tcsh
     #evtest-qt
     #evtest
-    eudic
+    #eudic
     texliveFull
 
     nautilus
@@ -366,7 +366,6 @@
     #gtk4
     #lxappearance-gtk2
     #hyprqt6engine
-    gnome-icon-theme
     papirus-icon-theme
     #numix-icon-theme
     adwaita-icon-theme
@@ -389,7 +388,6 @@
     waytrogen
     hyprpaper
     swaybg
-    hyprland-qtutils
     hyprpicker
     hyprpwcenter
     hyprshutdown
@@ -449,15 +447,39 @@
   services.mako.enable = false;
   services.swaync.enable = true;
   #~/.cache/swaync/notifications.json
+
   #wayland.windowManager.hyprland = {
-  #enable = true;
+  #enable = false;
   #settings = {
   #xwayland.enable = true;
   #};
   #systemd.enable = false;
+  #extraConfig = "";
   #};
-  #home.file.".config/hypr/hyprland.conf".enable = false;
-  xdg.configFile."hypr/hyprland.conf".enable = false;
+  #xdg.configFile."hypr/hyprland.lua" = {
+  #source = ./dotfiles/hyprland.lua; # keep it next to home.nix
+  #force = true;
+  #};
+
+  programs.hyprlock.enable = true;
+
+  services.hypridle = {
+    enable = true;
+    settings = {
+      general = {
+        after_sleep_cmd = "hyprctl dispatch dpms on";
+        ignore_dbus_inhibit = false;
+        lock_cmd = "hyprlock";
+      };
+      listener = [
+        {
+          timeout = 1200;
+          on-timeout = "systemctl suspend";
+          on-resume = "bash -c 'sleep 1.5 && hyprctl dispatch dpms on'";
+        }
+      ];
+    };
+  };
 
   services.hyprsunset.enable = true;
   services.hyprpaper.enable = true;
@@ -478,29 +500,19 @@
 
   services.hyprshell = {
     enable = true;
+
     settings = {
+      version = 4;
       windows = {
-        #enable = true; # for flake!!
+        scale = 8.0;
         overview = {
-          #enable = true; # for flake!!
-          key = "tab";
+          key = "Tab";
           modifier = "alt";
           launcher = {
             max_items = 5;
-            #plugins.websearch = {
-            #enable = true;
-            #engines = [
-            #{
-            #name = "DuckDuckGo";
-            #url = "https://duckduckgo.com/?q=%s";
-            #key = "d";
-            #}
-            #];
-            #};
           };
         };
         switch = {
-          #enable = true; # for flake!!
           modifier = "super";
         };
       };
@@ -523,8 +535,11 @@
   services.mpris-proxy.enable = true;
 
   services.fusuma = {
-    enable = false;
-    extraPackages = with pkgs; [ xdotool ];
+    enable = true;
+    extraPackages = with pkgs; [
+      coreutils
+      xdotool
+    ];
     #settings = ''
     #${builtins.readFile ./dotfiles/fusuma/settingconfig.yml}
     #'';
@@ -650,7 +665,7 @@
     # '';
     ".config/lxqt/globalkeyshortcuts.conf".source = dotfiles/lxqt/globalkeyshortcuts.conf;
     ".config/mpv".source = dotfiles/mpv;
-    ".config/fusuma/config.yml".source = dotfiles/fusuma/config.yml;
+    #".config/fusuma/config.yml".source = dotfiles/fusuma/config.yml;
     # ~/.config/autostart/maestral.desktop put: Exec=pgrep -f maestral || /etc/profiles/per-user/py/bin/maestral start
     ".config/systemd/user/maestral.service".source = dotfiles/maestral.service;
     ".config/lf/lfcd.sh".source = dotfiles/lf-config/lfcd.sh;
@@ -914,7 +929,7 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    historyWidgetOptions = [
+    historyWidget.options = [
       "--sort"
     ];
   };
@@ -1238,8 +1253,8 @@
     plugins = with pkgs.vimPlugins; [
       gruvbox
       kanagawa-nvim
-      nightfox-nvim
-      kanagawa-paper-nvim
+      #nightfox-nvim
+      kanagawa-paper
       #melange-nvim
       tokyonight-nvim
       {

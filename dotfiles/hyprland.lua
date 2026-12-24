@@ -1,4 +1,5 @@
 local terminal = "kitty"
+
 local fileManager = "thunar"
 local menu = "fuzzel"
 local dmenu = "fuzzel"
@@ -13,10 +14,10 @@ hl.monitor({
 })
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprshell run")
-	hl.exec_cmd(
-		"iwctl adapter phy0 set-property Powered on & iwctl device eth0 set-property Powered on & /etc/profiles/per-user/py/bin/fusuma -d"
-	)
+	--hl.exec_cmd(
+	--"iwctl adapter phy0 set-property Powered on & iwctl device eth0 set-property Powered on & /etc/profiles/per-user/py/bin/fusuma -d"
+	--)
+	hl.exec_cmd("/etc/profiles/per-user/py/bin/fusuma -d")
 	hl.exec_cmd(
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORMTHEME=qt5ct"
 	)
@@ -24,12 +25,16 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(terminal)
 	hl.exec_cmd("sleep 4 && maestral start")
 	hl.exec_cmd("waypaper --restore")
-	hl.exec_cmd("hypridle")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store &")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store &")
+	hl.exec_cmd("hypridle")
 end)
 
-hl.workspace_rule({ workspace = "4", on_created_empty = "foot -e btop" })
+hl.on("workspace.created", function(ws)
+	if ws.id == 4 and ws.is_empty then
+		hl.exec_cmd("foot -e btop")
+	end
+end)
 hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = 0, gaps_in = 0 })
 hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = 0, gaps_in = 0 })
 
@@ -131,6 +136,7 @@ hl.config({
 		kb_model = "",
 		kb_options = "",
 		kb_rules = "",
+		kb_file = "",
 		follow_mouse = 1,
 		sensitivity = 0,
 		touchpad = {
