@@ -301,6 +301,7 @@
     wordnet
     btop
     htop
+    dfrs
     fastfetch
     dust
     fd
@@ -308,7 +309,7 @@
     bat
     delta
     fontconfig
-    glances
+    #glances
     bottom
     aria2
     pay-respects
@@ -377,14 +378,14 @@
     xfe
     vifm
     superfile
-    ranger
+    #ranger
     #mucommander
     #nemo-with-extensions
     gnome-commander
     lxqt.pcmanfm-qt
     x2goclient
 
-    waypaper
+    #waypaper
     waytrogen
     hyprpaper
     swaybg
@@ -1142,7 +1143,7 @@
   };
 
   programs.poetry = {
-    enable = true;
+    enable = false;
     package = pkgs.poetry.withPlugins (ps: with ps; [ poetry-plugin-up ]);
     settings = {
       virtualenvs.create = true;

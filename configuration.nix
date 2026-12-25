@@ -83,7 +83,7 @@ in
   boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
   hardware.enableRedistributableFirmware = true;
   nixpkgs.config.permittedInsecurePackages = [
-    "broadcom-sta-6.30.223.271-63-6.18.68"
+    "broadcom-sta-6.30.223.271-63-6.18.71"
     "pnpm-9.15.9"
   ];
 
@@ -1268,12 +1268,6 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  nixpkgs.config.packageOverrides = pkgs: {
-    nur = import (builtins.fetchTarball "https://github.com/nix-community/NUR/archive/master.tar.gz") {
-      inherit pkgs;
-    };
-  };
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -1753,12 +1747,6 @@ in
   #owner = "py";
   #group = "users";
   #};
-  programs.clash-verge = {
-    enable = false;
-    autoStart = false;
-    tunMode = true;
-    serviceMode = true;
-  };
   services.v2raya = {
     enable = true;
   };
@@ -1805,7 +1793,7 @@ in
   #};
 
   services.deluge = {
-    enable = true;
+    enable = false;
     #web = {
     #enable = true;
     #openFirewall = true;
