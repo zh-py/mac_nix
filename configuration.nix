@@ -85,6 +85,9 @@ in
   nixpkgs.config.permittedInsecurePackages = [
     "broadcom-sta-6.30.223.271-63-6.18.71"
     "pnpm-9.15.9"
+    "ventoy-1.1.18"
+    "ventoy-qt5-1.1.18"
+    "ventoy-gtk3-1.1.18"
   ];
 
   # options: https://www.freedesktop.org/software/systemd/man/latest/logind.conf.html
@@ -1272,7 +1275,12 @@ in
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     nodejs
-    # wayland
+
+    #ventoy
+    ventoy-full-gtk
+    #ventoy-full-qt
+    caligula
+
     grim # screenshot functionality
     slurp # screenshot functionality
     wl-clipboard # wl-copy and wl-paste for copy/paste from stdin / stdout

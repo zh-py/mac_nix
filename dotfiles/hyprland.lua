@@ -26,7 +26,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("sleep 4 && maestral start")
 	--hl.exec_cmd("waypaper --restore")
 	hl.exec_cmd(
-		'hyprpaper & sleep 0.5 && hyprctl hyprpaper wallpaper "HDMI-A-1,/home/py/Pictures/wallpaper/unsplash/mountain-2560x1440.png,cover"'
+		--'hyprpaper & sleep 0.5 && hyprctl hyprpaper wallpaper "HDMI-A-1,/home/py/Pictures/wallpaper/unsplash/mountain-2560x1440.png,cover"'
+		'hyprctl hyprpaper wallpaper "HDMI-A-1,/home/py/Pictures/wallpaper/unsplash/mountain-2560x1440.png,cover"'
 	)
 	hl.exec_cmd("wl-paste --type text --watch cliphist store &")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store &")

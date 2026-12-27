@@ -195,7 +195,7 @@
     firefox
     #opera
     google-chrome
-    tor-browser
+    #tor-browser
     #brave
     #geary
     #thunderbird
@@ -264,8 +264,8 @@
     #claude-code
     #kilocode-cli
     opencode
-    codex
-    cursor-cli
+    #codex
+    #cursor-cli
     pgcli
     visidata
     openai-whisper
@@ -291,7 +291,7 @@
     imagemagick
     powerstat
     lm_sensors
-    nix-du
+    #nix-du
     nix-tree
     nix-index
     #unzip
@@ -334,11 +334,11 @@
     #poetry
     uv
     texlab
-    obsidian
+    #obsidian
     #notion-app
     #aichat
     qbittorrent-enhanced
-    spotify
+    #spotify
     #spotdl
     deno # JavaScript and TypeScript
     #lrcget
@@ -386,7 +386,7 @@
     x2goclient
 
     #waypaper
-    waytrogen
+    #waytrogen
     hyprpaper
     swaybg
     hyprpicker
